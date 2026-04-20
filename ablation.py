@@ -66,10 +66,10 @@ def config_to_args(config: Dict[str, Any], datasets: List[str]) -> List[str]:
 
 def get_exp_name(config: Dict[str, Any]) -> str:
     name = f"{config['method']}_{config['n_way']}w{config['k_shot']}s"
-    if config.get("affinity"):
-        name += f"_{config['affinity']}"
-    if config.get("meta_k"):
-        name += f"_k{config['meta_k']}"
+    if config["method"] == "gos":
+        affinity = config.get("affinity", "cosine")
+        meta_k = config.get("meta_k", 5)
+        name += f"_{affinity}_k{meta_k}"
     return name
 
 

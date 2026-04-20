@@ -9,7 +9,7 @@ echo "=============================================="
 echo "Stage 1: Data Pipeline & Episodic Sampling"
 echo "=============================================="
 
-DATASETS="${DATASETS:-tox21 sider}"
+DATASETS="${DATASETS:-tox21}" # toxcast muv sider
 
 python -c "
 from data.molnet_loader import load_all_datasets

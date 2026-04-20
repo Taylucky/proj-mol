@@ -9,6 +9,14 @@ cd "$(dirname "$0")/.."
 export DATASETS="${1:-tox21}"
 export DEVICE="${DEVICE:-cuda}"
 
+# Logging setup: stdout → tee to log file; stderr → tee to err file (both still shown in terminal)
+TS=$(date +%Y%m%d_%H%M%S)
+mkdir -p logs_out error_out
+exec > >(tee "logs_out/run_all_${TS}.log") 2> >(tee "error_out/run_all_${TS}.err" >&2)
+
+echo "Logging stdout → logs_out/run_all_${TS}.log"
+echo "Logging stderr → error_out/run_all_${TS}.err"
+
 echo "=============================================="
 echo "Graph-of-Shots: Full Pipeline"
 echo "Datasets: ${DATASETS}"

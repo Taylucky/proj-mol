@@ -122,13 +122,14 @@ def main():
     )
 
     # 3. Create episode samplers
+    # Fix: pass device so all graphs are pre-loaded onto GPU once
     train_sampler = EpisodeSampler(
         all_graphs, all_task_indices, splits["train"],
-        args.n_way, args.k_shot, args.n_query, seed=args.seed,
+        args.n_way, args.k_shot, args.n_query, seed=args.seed, device=device,
     )
     val_sampler = EpisodeSampler(
         all_graphs, all_task_indices, splits["val"],
-        args.n_way, args.k_shot, args.n_query, seed=args.seed + 1,
+        args.n_way, args.k_shot, args.n_query, seed=args.seed + 1, device=device,
     )
 
     # 4. Build model

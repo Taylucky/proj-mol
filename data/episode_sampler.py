@@ -35,8 +35,13 @@ class EpisodeSampler:
         k_shot: int,
         n_query: int,
         seed: int = 42,
+        device=None,
     ):
-        self.graphs = graphs
+        # Fix: pre-load all graphs onto GPU to avoid repeated CPU→GPU transfer per episode
+        if device is not None:
+            self.graphs = [g.to(device) for g in graphs]
+        else:
+            self.graphs = graphs
         self.task_indices = task_indices
         self.task_ids = list(task_ids)
         self.n_way = n_way

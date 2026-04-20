@@ -1,0 +1,88 @@
+==============================================
+Stage 3: Graph-of-Shots Training
+==============================================
+Config: 10-way 5-shot, affinity=cosine, meta_k=5
+Device: cuda
+Method: gos | 10-way 5-shot
+
+=== Loading datasets ===
+[TOX21] 7823 molecules, 12 valid tasks (min_pos=16)
+[TOXCAST] 8579 molecules, 617 valid tasks (min_pos=16)
+[MUV] 93087 molecules, 17 valid tasks (min_pos=16)
+[SIDER] 1427 molecules, 27 valid tasks (min_pos=16)
+Total: 110916 molecules, 673 tasks (edge_attr_dim=3)
+
+=== Splitting tasks ===
+  meta-train: 405 tasks
+  meta-val: 134 tasks
+  meta-test: 134 tasks
+Model parameters: 137,994
+
+=== Training ===
+
+Early stopping at episode 7500 (best val AUC: 0.5274)
+
+Training complete. Best val AUC: 0.5274
+Checkpoint: ./checkpoints/gos_10w5s_cosine_k5_best.pt
+History: ./logs/gos_10w5s_cosine_k5_history.json
+
+=== Stage 3 Complete ===
+Checkpoint saved in ./checkpoints/
+==============================================
+Stage 3: Graph-of-Shots Training
+==============================================
+Config: 10-way 5-shot, affinity=bilinear, meta_k=5
+Device: cuda
+Method: gos | 10-way 5-shot
+
+=== Loading datasets ===
+[TOX21] 7823 molecules, 12 valid tasks (min_pos=16)
+[TOXCAST] 8579 molecules, 617 valid tasks (min_pos=16)
+[MUV] 93087 molecules, 17 valid tasks (min_pos=16)
+[SIDER] 1427 molecules, 27 valid tasks (min_pos=16)
+Total: 110916 molecules, 673 tasks (edge_attr_dim=3)
+
+=== Splitting tasks ===
+  meta-train: 405 tasks
+  meta-val: 134 tasks
+  meta-test: 134 tasks
+Model parameters: 154,378
+
+=== Training ===
+
+Training complete. Best val AUC: 0.5056
+Checkpoint: ./checkpoints/gos_10w5s_bilinear_k5_best.pt
+History: ./logs/gos_10w5s_bilinear_k5_history.json
+
+=== Stage 3 Complete ===
+Checkpoint saved in ./checkpoints/
+==============================================
+Stage 3: Graph-of-Shots Training
+==============================================
+Config: 10-way 5-shot, affinity=attention, meta_k=5
+Device: cuda
+Method: gos | 10-way 5-shot
+
+=== Loading datasets ===
+[TOX21] 7823 molecules, 12 valid tasks (min_pos=16)
+[TOXCAST] 8579 molecules, 617 valid tasks (min_pos=16)
+[MUV] 93087 molecules, 17 valid tasks (min_pos=16)
+[SIDER] 1427 molecules, 27 valid tasks (min_pos=16)
+Total: 110916 molecules, 673 tasks (edge_attr_dim=3)
+
+=== Splitting tasks ===
+  meta-train: 405 tasks
+  meta-val: 134 tasks
+  meta-test: 134 tasks
+Model parameters: 171,018
+
+=== Training ===
+
+Early stopping at episode 8000 (best val AUC: 0.5064)
+
+Training complete. Best val AUC: 0.5064
+Checkpoint: ./checkpoints/gos_10w5s_attention_k5_best.pt
+History: ./logs/gos_10w5s_attention_k5_history.json
+
+=== Stage 3 Complete ===
+Checkpoint saved in ./checkpoints/

@@ -102,5 +102,26 @@ def load_all_datasets(
         print(f"[{name.upper()}] {info.num_molecules} molecules, "
               f"{info.num_tasks} valid tasks (min_pos={min_pos})")
 
-    print(f"Total: {len(all_graphs)} molecules, {len(all_task_ids)} tasks")
+    # Remove y from graphs — labels are tracked via task_indices, not g.y.
+    # Different datasets have different y column counts (tox21=12, toxcast=617,
+    # muv=17, sider=27) which causes Batch.from_data_list to fail.
+    for g in all_graphs:
+        g.y = None
+
+    # Pad edge_attr to a common dimension across all datasets
+    max_edge_dim = max(
+        (g.edge_attr.size(1) if g.edge_attr is not None and g.edge_attr.dim() == 2 else 0)
+        for g in all_graphs
+    )
+    if max_edge_dim > 0:
+        for g in all_graphs:
+            if g.edge_attr is not None and g.edge_attr.dim() == 2:
+                pad = max_edge_dim - g.edge_attr.size(1)
+                if pad > 0:
+                    g.edge_attr = torch.cat(
+                        [g.edge_attr, torch.zeros(g.edge_attr.size(0), pad)], dim=1
+                    )
+
+    print(f"Total: {len(all_graphs)} molecules, {len(all_task_ids)} tasks "
+          f"(edge_attr_dim={max_edge_dim})")
     return all_graphs, all_task_indices, all_task_ids
